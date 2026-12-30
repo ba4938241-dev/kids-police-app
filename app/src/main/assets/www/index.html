@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <meta name="theme-color" content="#060b16" />
+  <meta name="theme-color" content="#050914" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <title>شرطة الأطفال</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -12,7 +14,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-    html, body { background: #060b16; color: #f1f5f9; overflow-x: hidden; width: 100%; }
+    button, .nav-tab, .wt-ch-btn, .wt-cmd-btn, .sound-pad, .lie-q-btn, .lie-mode-btn, .siren-mode-btn, .officer-btn, .gender-btn, label, summary {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    html, body { background: #050914; color: #f1f5f9; overflow-x: hidden; width: 100%; }
     .card {
       background: linear-gradient(180deg, rgba(17, 27, 48, 0.94), rgba(10, 17, 32, 0.96));
       border: 1px solid rgba(148, 163, 184, 0.14);
@@ -82,7 +89,7 @@
           <h1 class="text-base font-black text-white leading-tight truncate">شرطة الأطفال</h1>
           <p class="text-[10px] font-bold text-emerald-400 flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
-            جاهز • 20 صوتاً مدمجاً
+            جاهز • بدون إنترنت
           </p>
         </div>
       </div>
@@ -166,39 +173,7 @@
       <!-- Scenarios 2-Column Grid -->
       <div id="scenariosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
-      <!-- Collapsible Custom Voice Upload (No broken mic recorder!) -->
-      <details class="card rounded-2xl p-3">
-        <summary class="flex items-center justify-between cursor-pointer text-xs font-bold text-slate-300">
-          <span class="flex items-center gap-2">
-            <i data-lucide="upload" class="w-4 h-4 text-blue-400"></i>
-            استبدال بصوت خاص من ملف (اختياري)
-          </span>
-          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
-        </summary>
-        <div class="mt-3 pt-3 border-t border-slate-800 space-y-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="voiceScenarioSelect" class="flex-1 min-w-[140px] px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></select>
-            <label class="px-3 py-2 rounded-xl bg-blue-600/30 hover:bg-blue-600/45 border border-blue-500/45 text-blue-100 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="file-audio" class="w-3.5 h-3.5"></i>
-              اختر ملف صوتي
-              <input id="uploadAudioInput" type="file" accept="audio/*" class="hidden" />
-            </label>
-          </div>
-          <div id="customAudioList" class="text-[11px] text-slate-400"></div>
-        </div>
-      </details>
 
-      <!-- Collapsible Recent Call Log -->
-      <details class="card rounded-2xl p-3">
-        <summary class="flex items-center justify-between cursor-pointer text-xs font-bold text-slate-300">
-          <span class="flex items-center gap-2">
-            <i data-lucide="history" class="w-4 h-4 text-slate-400"></i>
-            آخر المكالمات (<span id="callLogCount">0</span>)
-          </span>
-          <button id="clearCallLogBtn" type="button" class="text-[10px] font-bold text-red-400 hover:text-red-300 px-2 py-0.5 rounded bg-red-500/10">مسح</button>
-        </summary>
-        <ul id="callLogList" class="mt-2.5 space-y-1.5 text-[11px] text-slate-400"></ul>
-      </details>
     </section>
 
     <!-- ================= TAB 2: LIE DETECTOR ================= -->
@@ -327,17 +302,16 @@
           <div id="wtBlueLed" class="flex-1 rounded-full bg-blue-600/35"></div>
         </div>
 
-        <!-- 7 Spoken Radio Commands -->
-        <div class="grid grid-cols-3 gap-1.5">
-          <button type="button" data-wt-cmd="roger" class="wt-cmd-btn py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-emerald-200 border border-slate-700 active:scale-95 transition">تم الاستلام</button>
-          <button type="button" data-wt-cmd="dispatch" class="wt-cmd-btn py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-cyan-200 border border-slate-700 active:scale-95 transition">نداء الدورية</button>
-          <button type="button" data-wt-cmd="alert" class="wt-cmd-btn py-2 rounded-xl bg-red-950/70 hover:bg-red-900/70 text-[11px] font-bold text-red-200 border border-red-500/50 active:scale-95 transition">تنبيه عاجل</button>
-        </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" data-wt-cmd="move" class="wt-cmd-btn py-2 rounded-xl bg-amber-950/60 hover:bg-amber-900/60 text-[11px] font-bold text-amber-200 border border-amber-500/40 active:scale-95 transition">تحركوا الآن</button>
-          <button type="button" data-wt-cmd="location" class="wt-cmd-btn py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-sky-200 border border-slate-700 active:scale-95 transition">ما موقعكم؟</button>
-          <button type="button" data-wt-cmd="standby" class="wt-cmd-btn py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-indigo-200 border border-indigo-500/35 active:scale-95 transition">استعداد تام</button>
-          <button type="button" data-wt-cmd="done" class="wt-cmd-btn py-2 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/60 text-[11px] font-bold text-emerald-200 border border-emerald-500/40 active:scale-95 transition">تمت المهمة ✓</button>
+        <!-- Clean 2x4 Tactical Radio Commands -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-wt-cmd="roger" class="wt-cmd-btn py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-bold text-emerald-200 border border-emerald-500/30 active:scale-95 transition">تم الاستلام</button>
+          <button type="button" data-wt-cmd="dispatch" class="wt-cmd-btn py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-bold text-cyan-200 border border-cyan-500/30 active:scale-95 transition">نداء الدورية</button>
+          <button type="button" data-wt-cmd="move" class="wt-cmd-btn py-2.5 px-3 rounded-xl bg-amber-950/60 hover:bg-amber-900/60 text-xs font-bold text-amber-200 border border-amber-500/40 active:scale-95 transition">تحركوا الآن</button>
+          <button type="button" data-wt-cmd="location" class="wt-cmd-btn py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-bold text-sky-200 border border-sky-500/30 active:scale-95 transition">ما موقعكم؟</button>
+          <button type="button" data-wt-cmd="standby" class="wt-cmd-btn py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-bold text-indigo-200 border border-indigo-500/35 active:scale-95 transition">استعداد تام</button>
+          <button type="button" data-wt-cmd="alert" class="wt-cmd-btn py-2.5 px-3 rounded-xl bg-red-950/70 hover:bg-red-900/70 text-xs font-bold text-red-200 border border-red-500/50 active:scale-95 transition">تنبيه عاجل</button>
+          <button type="button" data-wt-cmd="done" class="wt-cmd-btn py-2.5 px-3 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/60 text-xs font-bold text-emerald-200 border border-emerald-500/40 active:scale-95 transition">تمت المهمة ✓</button>
+          <button type="button" data-wt-cmd="siren_quick" class="wt-cmd-btn py-2.5 px-3 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-xs font-bold text-blue-200 border border-blue-400/45 active:scale-95 transition">سافرة فورية</button>
         </div>
       </div>
 
@@ -350,7 +324,7 @@
             </div>
             <div class="min-w-0">
               <div class="text-xs font-black text-white truncate">سافرة الشرطة والأضواء</div>
-              <div class="text-[10px] text-slate-400 truncate">اختر النمط أو شغّل ملء الشاشة</div>
+              <div class="text-[10px] text-slate-400 truncate">أنماط السافرة وإضاءة الشاشة</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -712,7 +686,7 @@
       document.getElementById('wtModeBadge').textContent = 'RX';
       document.getElementById('wtModeBadge').className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold';
       document.getElementById('wtLcd').classList.remove('border-red-500/80', 'bg-[#21090c]');
-      document.getElementById('wtStatusLine').textContent = 'تم الإرسال • جاهز للاستقبال';
+      document.getElementById('wtStatusLine').textContent = 'تم الإرسال • جاري الرد…';
       document.getElementById('wtPttText').textContent = 'اضغط للتحدث عبر اللاسلكي (PTT)';
       playTone(960, 0.1, 'square', 0.25 * wtVolume);
       setTimeout(() => playStaticBurst(0.2), 70);
@@ -747,28 +721,13 @@
       }).join('');
       grid.querySelectorAll('.start-call-btn').forEach(b => b.addEventListener('click', () => triggerCall(b.dataset.callId)));
 
-      const sel = document.getElementById('voiceScenarioSelect');
-      const prev = sel.value;
-      sel.innerHTML = SCENARIOS.map(sc => `<option value="${sc.id}">${sc.title}${state.customAudio[sc.id] ? ' ✓' : ''}</option>`).join('');
-      if (prev) sel.value = prev;
-
-      const listEl = document.getElementById('customAudioList');
-      const keys = Object.keys(state.customAudio);
-      listEl.innerHTML = keys.length === 0
-        ? 'يعمل حالياً بأصوات الضابط والضابطة المدمجة.'
-        : keys.map(k => `<span class="inline-flex items-center gap-1 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded-full px-2.5 py-0.5 ml-1">${SCENARIOS.find(x => x.id === k)?.title || k}<button type="button" data-del-audio="${k}" class="font-black">×</button></span>`).join('');
-      listEl.querySelectorAll('[data-del-audio]').forEach(b => b.addEventListener('click', () => { delete state.customAudio[b.dataset.delAudio]; renderScenarios(); }));
+      // custom upload removed in v9
       if (window.lucide) lucide.createIcons();
     }
 
     function renderStatsAndLog() {
-      document.getElementById('truthCountStat').textContent = truthCount;
-      document.getElementById('lieCountStat').textContent = lieCount;
-      document.getElementById('callLogCount').textContent = callLogs.length;
-      const ul = document.getElementById('callLogList');
-      ul.innerHTML = callLogs.length === 0
-        ? '<li class="text-slate-500">لا توجد مكالمات بعد.</li>'
-        : callLogs.map(x => `<li class="flex items-center justify-between bg-slate-950/70 rounded-lg px-2.5 py-1.5 border border-slate-800"><span class="text-slate-200 font-bold">${x.label}</span><span class="text-slate-500 font-mono text-[10px]">${x.time}</span></li>`).join('');
+      const tc = document.getElementById('truthCountStat'); if (tc) tc.textContent = truthCount;
+      const lc = document.getElementById('lieCountStat'); if (lc) lc.textContent = lieCount;
     }
 
     // ---------- Call Flow ----------
@@ -976,14 +935,7 @@
     document.getElementById('callReplayBtn').addEventListener('click', playScenarioAudio);
     document.getElementById('callSirenBtn').addEventListener('click', () => toggleSiren());
 
-    document.getElementById('uploadAudioInput').addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      state.customAudio[document.getElementById('voiceScenarioSelect').value] = { url: URL.createObjectURL(f), name: f.name };
-      renderScenarios(); showToast('تم ربط الصوت المخصص', 'success'); e.target.value = '';
-    });
-    document.getElementById('clearCallLogBtn').addEventListener('click', e => {
-      e.preventDefault(); e.stopPropagation(); callLogs = []; saveStore(); renderStatsAndLog(); showToast('تم مسح السجل', 'info');
-    });
+    // upload & log handlers removed in v9
 
     document.querySelectorAll('.lie-q-btn').forEach(b => b.addEventListener('click', () => { document.getElementById('lieActiveQuestion').textContent = b.dataset.q; playTone(680, 0.06, 'sine', 0.1); }));
     document.getElementById('applyLieQBtn').addEventListener('click', () => {
@@ -1015,7 +967,8 @@
         const a = b.dataset.ch === wtCurrentCh;
         b.className = a ? 'wt-ch-btn py-1.5 rounded-lg text-[11px] font-bold bg-cyan-600/35 text-cyan-100 border border-cyan-400/60' : 'wt-ch-btn py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700';
       });
-      playStaticBurst(0.2);
+      playTone(1040 + Number(wtCurrentCh) * 90, 0.07, 'triangle', 0.2 * wtVolume);
+      setTimeout(() => playStaticBurst(0.18), 75);
     }));
     document.getElementById('wtVolumeSlider').addEventListener('input', e => { wtVolume = Number(e.target.value) / 100; document.getElementById('wtVolVal').textContent = `${e.target.value}%`; });
     document.getElementById('wtStaticSlider').addEventListener('input', e => {
@@ -1053,6 +1006,7 @@
       else if (c === 'location') { st.textContent = 'طلب تحديد الموقع…'; flashRadioLights(5500); setTimeout(() => playAudioKey('wt_location', wtVolume), 240); }
       else if (c === 'standby') { st.textContent = 'حالة استعداد تام'; flashRadioLights(6500); setTimeout(() => playAudioKey('wt_standby', wtVolume), 240); }
       else if (c === 'done') { st.textContent = 'انتهت المهمة بنجاح ✓'; playTruthChime(); flashRadioLights(5500); setTimeout(() => playAudioKey('wt_done', wtVolume), 260); }
+      else if (c === 'siren_quick') { st.textContent = 'تشغيل السافرة والأضواء!'; toggleSiren(); }
     }));
 
     document.querySelectorAll('.call-ch-btn').forEach(btn => btn.addEventListener('click', () => {
